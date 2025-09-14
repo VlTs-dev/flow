@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <!-- SPLASH (проверка авторизации) -->
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.example.flow.ui.splash.SplashFragment"
+        android:label="Загрузка" >
+        <action
+            android:id="@+id/action_splash_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true"/>
+        <action
+            android:id="@+id/action_splash_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <!-- AUTH -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.flow.ui.auth.LoginFragment"
+        android:label="Авторизация">
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.flow.ui.auth.RegisterFragment"
+        android:label="Регистрация">
+        <!-- явный возврат на логин (кроме системной кнопки Back) -->
+        <action
+            android:id="@+id/action_registerFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <!-- TOP-LEVEL -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.flow.ui.home.HomeFragment"
+        android:label="Главная">
+        <action
+            android:id="@+id/action_homeFragment_to_createRequestFragment"
+            app:destination="@id/createRequestFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_requestDetailsFragment"
+            app:destination="@id/requestDetailsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_archiveFragment"
+            app:destination="@id/archiveFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_profileFragment"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/archiveFragment"
+        android:name="com.example.flow.ui.request.ArchiveFragment"
+        android:label="Архив" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.flow.ui.profile.ProfileFragment"
+        android:label="Профиль" />
+
+    <!-- REQUESTS -->
+    <fragment
+        android:id="@+id/createRequestFragment"
+        android:name="com.example.flow.ui.request.CreateRequestFragment"
+        android:label="Создать заявку" />
+
+    <fragment
+        android:id="@+id/requestDetailsFragment"
+        android:name="com.example.flow.ui.request.RequestDetailsFragment"
+        android:label="Заявка">
+        <argument
+            android:name="requestId"
+            app:argType="string" />
+        <!-- явный выход в home (например, из меню тулбара) -->
+        <action
+            android:id="@+id/action_requestDetailsFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="false"/>
+    </fragment>
+
+</navigation>
